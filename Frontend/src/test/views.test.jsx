@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { describe, expect, it } from 'vitest'
 import Tabs from '../components/Tabs'
 import App from '../App'
+import GradoView from '../views/GradoView'
 import PracticasView from '../views/PracticasView'
 import { mockApi } from './setup'
 
@@ -72,5 +73,16 @@ describe('Vistas por categoría', () => {
     await userEvent.click(tamano)
     expect(tamano).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('columnheader', { name: 'Tamaño de la empresa' })).toBeInTheDocument()
+  })
+
+  it('pestaña de trabajo de grado: totales por estado sumando las modalidades', async () => {
+    mockApi()
+    render(<GradoView filtros={{ cohorte: '', estado: '' }} />)
+
+    // 2 + 1 en desarrollo, 3 finalizados, 1 cancelado y 1 en evaluación: 8 en total.
+    const leyenda = await screen.findByRole('list', { name: 'Leyenda' })
+    expect(leyenda).toHaveTextContent('En desarrollo: 3 (37,5 %)')
+    expect(leyenda).toHaveTextContent('Finalizado: 3 (37,5 %)')
+    expect(leyenda).toHaveTextContent('Cancelado: 1 (12,5 %)')
   })
 })

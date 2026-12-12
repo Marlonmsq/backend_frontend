@@ -43,10 +43,23 @@ export const RESPUESTAS = {
     sector: [{ categoria: 'Tecnología', cantidad: 4, en_curso: 2 }, { categoria: 'Salud', cantidad: 2, en_curso: 1 }],
     tamano: [{ categoria: 'Grande', cantidad: 6, en_curso: 3 }],
   },
+  'trayectoria/grado-y-practicas': {
+    trabajos_grado: [
+      { modalidad: 'pasantia', etiqueta: 'Pasantía', en_desarrollo: 2, en_evaluacion: 1, finalizado: 3, cancelado: 0, total: 6 },
+      { modalidad: 'trabajo_investigativo', etiqueta: 'Trabajo investigativo', en_desarrollo: 1, en_evaluacion: 0, finalizado: 0, cancelado: 1, total: 2 },
+    ],
+    practicas: [],
+  },
   'practicas/por-periodo': [
     { periodo: '2026-1', iniciadas: 3, en_curso: 3 },
     { periodo: '2026-2', iniciadas: 3, en_curso: 4 },
   ],
+}
+
+const METAS = {
+  'trayectoria/grado-y-practicas': {
+    estados_grado: { en_desarrollo: 'En desarrollo', en_evaluacion: 'En evaluación', finalizado: 'Finalizado', cancelado: 'Cancelado' },
+  },
 }
 
 /** fetch simulado que responde RESPUESTAS[ruta] (sin query string) o, si no está, una lista vacía. */
@@ -54,6 +67,7 @@ export function mockApi(extra = {}) {
   const respuestas = { ...RESPUESTAS, ...extra }
   return mockFetch((ruta) => {
     const clave = ruta.split('?')[0]
-    return [200, { data: clave in respuestas ? respuestas[clave] : [], meta: { suprimido: false } }]
+    const meta = { suprimido: false, ...METAS[clave] }
+    return [200, { data: clave in respuestas ? respuestas[clave] : [], meta }]
   })
 }
