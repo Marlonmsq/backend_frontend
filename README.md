@@ -12,22 +12,32 @@ programa, construido con una arquitectura separada:
 
 - **API/** consulta la base del sistema «Trayectoria Estudiantil», agrega y calcula en PostgreSQL, valida los filtros y
   responde JSON. No tiene migraciones ni escribe en la base.
-- **Frontend/** consume la API, gestiona los filtros, guarda temporalmente las respuestas y presenta 8 indicadores,
-  6 gráficos de tipos distintos y 2 tablas agregadas.
+- **Frontend/** consume la API, gestiona los filtros, guarda temporalmente las respuestas y presenta 8 indicadores y
+  los gráficos organizados en cinco pestañas: Resumen, Rendimiento, Prácticas, Trabajo de grado y Acompañamiento.
 - **specs/** contiene la especificación, el plan y las tareas de cada funcionalidad (desarrollo guiado por
   especificaciones con agentes de IA).
 
 ## Qué responde el dashboard
-| Pregunta de la Coordinación | Visualización |
-|---|---|
-| ¿Cuántos estudiantes hay, cuántos en riesgo, cómo va su PAPA y su avance? | Indicadores clave |
-| ¿Qué proporción está activa, en riesgo, de intercambio o egresada? | Dona |
-| ¿Cuántos tienen un PAPA por debajo del umbral de alerta (3,0)? | Histograma |
-| ¿Cuántos estudiantes de cada cohorte siguen y cuántos están en riesgo? | Barras apiladas |
-| ¿Las cohortes avanzan al ritmo esperado? ¿Alguna tiene un PAPA preocupante? | Barras + línea |
-| ¿Qué factores de riesgo se detectan más y cuántos siguen sin atenderse? | Barras horizontales |
-| ¿En qué experiencias más allá del aula participan? | Radar |
-| ¿Qué modalidades de grado eligen y dónde hacen sus prácticas? | Tablas agregadas |
+| Pestaña | Pregunta de la Coordinación | Visualización |
+|---|---|---|
+| (siempre visible) | ¿Cuántos estudiantes hay, cuántos en riesgo, cómo va su PAPA y su avance? | Indicadores clave |
+| Resumen | ¿Qué proporción está activa, en riesgo, de intercambio o egresada? | Dona |
+| Resumen | ¿Cuántos estudiantes de cada cohorte siguen y cuántos están en riesgo? | Barras apiladas |
+| Resumen | ¿En qué experiencias más allá del aula participan? | Barras horizontales apiladas |
+| Rendimiento | ¿Cuántos tienen un PAPA por debajo del umbral de alerta (3,0)? | Histograma |
+| Rendimiento | ¿Cómo se distribuyen los puntajes de Saber Pro? | Histograma |
+| Rendimiento | ¿Las cohortes avanzan al ritmo esperado? ¿Alguna tiene un PAPA preocupante? | Dos paneles: barras y línea |
+| Prácticas | ¿Cuántas prácticas están en curso, por iniciar o finalizadas? | Dona |
+| Prácticas | ¿Qué parte del grupo hace prácticas, cuánto duran y se evalúan? | Indicadores |
+| Prácticas | ¿En qué sectores y empresas de qué tamaño? | Barras horizontales con selector |
+| Prácticas | ¿Cuántas inician y cuántas están en curso cada semestre? | Barras + línea |
+| Trabajo de grado | ¿En qué estado están los trabajos de grado? | Dona |
+| Trabajo de grado | ¿Qué modalidades eligen y en qué estado va cada una? | Barras horizontales apiladas |
+| Acompañamiento | ¿Qué parte del grupo tiene tutor y recibe tutorías? | Indicadores |
+| Acompañamiento | ¿Los estudiantes que piden tutor lo consiguen? | Barras horizontales |
+| Acompañamiento | ¿Cuántas tutorías hay cada semestre y a cuántos llegan? | Líneas |
+| Acompañamiento | ¿Qué factores de riesgo se detectan más y cuántos siguen sin atenderse? | Barras horizontales apiladas |
+| Acompañamiento | ¿Qué solicitudes llegan al comité y cómo se resuelven? | Barras horizontales apiladas |
 
 Todo se puede filtrar por **cohorte de ingreso** y **estado del estudiante**.
 
@@ -35,8 +45,8 @@ Todo se puede filtrar por **cohorte de ingreso** y **estado del estudiante**.
 El dashboard no requiere autenticación, así que:
 - la API **nunca** envía datos que identifiquen a un estudiante (nombre, documento, código, contacto, títulos,
   empresas, textos de alertas o apreciaciones); una prueba automática recorre todos los endpoints para comprobarlo;
-- si un grupo filtrado tiene **menos de 5 estudiantes**, no se publican promedios ni alertas, porque describirían a
-  personas concretas; el frontend lo indica como «Información protegida».
+- si un grupo filtrado tiene **menos de 5 estudiantes**, no se publican promedios, alertas, acompañamiento ni Saber Pro,
+  porque describirían a personas concretas; el frontend lo indica como «Información protegida».
 
 ## Puesta en marcha
 Requisitos: PHP 8.3+ con `pdo_pgsql`, Composer 2, Node.js 20+, y la base del monolito migrada y con datos.

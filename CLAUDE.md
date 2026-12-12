@@ -59,8 +59,10 @@ then copy both files into `API/bootstrap/cache/`.
 1. No response may contain anything that identifies a student: names, `documento`, `codigo`, contact fields,
    `student_id`, thesis titles, company names, alert `detalle`, internship appraisals. `tests/Feature/PrivacidadTest.php`
    scans every endpoint — **add each new endpoint to its list**.
-2. If the filtered group has `0 < n < config('dashboard.min_grupo')` students, averages and sensitive counts (alerts)
-   are `null`/`[]` with `meta.suprimido = true`. Per-cohort rows apply the same rule row by row.
+2. If the filtered group has `0 < n < config('dashboard.min_grupo')` students, averages and sensitive counts (alerts,
+   `acompanamiento/*`) are `null`/`[]` with `meta.suprimido = true`. Per-cohort rows apply the same rule row by row;
+   Saber Pro is suppressed when it has fewer than `min_grupo` results, and internship average duration when there
+   are fewer than `min_grupo` internships.
 3. Aggregate in SQL and send only counts/averages; the frontend never receives individual records.
 
 ## Architecture (Frontend)
@@ -70,11 +72,21 @@ then copy both files into `API/bootstrap/cache/`.
   `reload()` skips the cache; `loading` is derived, not stored — oxlint forbids setState in effects).
 - Every chart is `src/components/charts/<Name>Chart.jsx` wrapped in `ChartCard`, which handles loading / error with
   retry / empty / "Información protegida" (`meta.suprimido`) and offers the data as a `DataTable` for accessibility.
-- Filters live in `App.jsx` state and are mirrored to the URL query string.
+- The dashboard is split into tabs (`src/components/Tabs.jsx`, ARIA tabs pattern); each tab is a view in `src/views/`
+  and `src/views/index.js` defines their order and ids. Only the visible view's charts mount (and fetch).
+- Filters and the active tab (`vista`) live in `App.jsx` state and are mirrored to the URL query string.
+- Shared chart pieces: `charts/Donut.jsx` (total in the center + HTML legend), `MiniStats`, `SegmentedControl`, `Icon`
+  (inline SVG, no icon library). `ChartCard`'s `isProtected(data)` shows «Información protegida» when every row comes
+  back `suprimido`. Never use dual-axis charts; legends and tooltips keep series order and use ink-colored text
+  (`charts/common.jsx`).
 - Colors: `src/colors.js` (hex — SVG attributes don't accept CSS variables), each with ≥ 3:1 contrast on white;
   CSS tokens in `src/index.css` follow the monolith's «El hilo» design system. In Recharts 3 `Cell` is deprecated:
   color individual bars/sectors with the `shape` prop.
-- Tests: Vitest + Testing Library in `src/test/`; `mockFetch()` in `src/test/setup.js` fakes the API.
+- Tests: Vitest + Testing Library in `src/test/`; `mockFetch()` in `src/test/setup.js` fakes the API and `mockApi()`
+  answers every endpoint with the realistic shapes in `RESPUESTAS`. In jsdom Recharts draws no SVG (zero size), so
+  assert on HTML legends, notes and the data tables.
+- Dev-server quirk (OneDrive): rewriting a file in place (`cat > file`) can make Vite cache a half-written module and
+  render a blank page; write to a temp file and move it over, or `touch` the file again.
 
 ## Tests
 

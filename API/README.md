@@ -63,15 +63,24 @@ Códigos: `422 parametros_invalidos`, `404 no_encontrado`, `405 metodo_no_permit
 | `GET /alertas/por-tipo` | Por tipo de alerta: abiertas, atendidas, estudiantes |
 | `GET /trayectoria/experiencias` | Por categoría de experiencia: validadas, pendientes, estudiantes |
 | `GET /trayectoria/grado-y-practicas` | Trabajos de grado por modalidad × estado; prácticas por sector |
+| `GET /rendimiento/saber-pro` | Rangos del puntaje global de Saber Pro, promedio y cobertura (resultado más reciente) |
+| `GET /practicas/resumen` | Prácticas por estado (en curso, por iniciar, finalizada), cobertura, duración promedio y evaluaciones registradas |
+| `GET /practicas/por-categoria` | Prácticas por sector y por tamaño de la empresa, con las que están en curso |
+| `GET /practicas/por-periodo` | Por semestre: prácticas iniciadas y en curso |
+| `GET /acompanamiento/resumen` | Estudiantes con tutor y con tutorías, total de tutorías, solicitudes de tutor por estado |
+| `GET /acompanamiento/tutorias-por-periodo` | Por semestre: tutorías y estudiantes atendidos |
+| `GET /acompanamiento/solicitudes` | Solicitudes al comité por tipo y estado o decisión |
 
 ### Privacidad
 - Ninguna respuesta incluye nombres, documentos, códigos, contacto, títulos, empresas ni textos libres.
-- Si el grupo filtrado tiene menos de `DASHBOARD_MIN_GRUPO` estudiantes, los promedios y las alertas se devuelven en
-  `null` (o `data: []`) con `meta.suprimido: true`. En `/rendimiento/por-cohorte` la regla se aplica por cohorte.
+- Si el grupo filtrado tiene menos de `DASHBOARD_MIN_GRUPO` estudiantes, los promedios, las alertas y el
+  acompañamiento se devuelven en `null` (o `data: []`) con `meta.suprimido: true`. En `/rendimiento/por-cohorte` la
+  regla se aplica por cohorte; en `/rendimiento/saber-pro`, por número de resultados, y en `/practicas/resumen` la
+  duración promedio se oculta si hay menos de 5 prácticas (`meta.duracion_suprimida`).
 
 ## Pruebas
 ```bash
-php artisan test   # 27 pruebas; usan DatabaseTransactions sobre trayectoria_estudiantil_test
+php artisan test   # 38 pruebas; usan DatabaseTransactions sobre trayectoria_estudiantil_test
 vendor/bin/pint    # estilo de código
 ```
 `tests/TestCase.php` se niega a correr si la base no termina en `_test`.
@@ -81,6 +90,7 @@ vendor/bin/pint    # estilo de código
 app/Http/Controllers/Api/V1/   Un controlador por grupo de endpoints (base común: DashboardController)
 app/Http/Requests/             DashboardFilterRequest: validación de filtros
 app/Support/StudentGroup.php   Grupo filtrado, último registro académico, supresión por tamaño
+app/Support/Periodos.php       Semestres por fecha (AAAA-1 / AAAA-2) y series sin huecos
 app/Models/                    Modelos de solo lectura (ReadOnlyModel)
 config/dashboard.php           Catálogos, umbral de PAPA, rangos y grupo mínimo
 bootstrap/app.php              Errores JSON de la API
