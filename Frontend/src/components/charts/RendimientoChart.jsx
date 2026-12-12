@@ -33,6 +33,7 @@ export default function RendimientoChart({ filtros }) {
           ? 'Las cohortes con menos de 5 estudiantes no muestran promedios para proteger su privacidad.'
           : 'Promedios calculados con el registro académico más reciente de cada estudiante.'
       }
+      className="tarjeta--ancha"
       query={query}
       isEmpty={(data) => data.length === 0}
       isProtected={(data) => data.length > 0 && data.every((fila) => fila.suprimido)}

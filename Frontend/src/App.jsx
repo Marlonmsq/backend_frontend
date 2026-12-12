@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import FiltersBar from './components/FiltersBar'
 import KpiGrid from './components/KpiGrid'
 import Tabs from './components/Tabs'
+import { fmtFechaHora } from './format'
+import { useApi } from './hooks/useApi'
 import { esVista, VISTA_INICIAL, VISTAS } from './views'
 
 // Filtros y pestaña viven en la URL (?vista=practicas&cohorte=2024-1&estado=en_riesgo) para compartir o recargar una vista.
@@ -31,6 +33,8 @@ export default function App() {
   useEffect(() => escribirEstado(vista, filtros), [vista, filtros])
 
   const { Componente, etiqueta } = VISTAS.find((v) => v.id === vista)
+  // La misma consulta de los indicadores (sale de la caché): solo se usa la hora en que la API calculó las cifras.
+  const generadoEn = useApi('resumen', filtros).meta?.generado_en
 
   return (
     <>
@@ -43,7 +47,10 @@ export default function App() {
             <h1 className="barra__titulo">Dashboard de Coordinación</h1>
           </div>
         </div>
-        <p className="barra__aviso">Información agregada y anónima: no se muestran datos personales de ningún estudiante.</p>
+        <div className="barra__info">
+          <p className="barra__aviso">Información agregada y anónima: no se muestran datos personales de ningún estudiante.</p>
+          {generadoEn && <p className="barra__fecha">Datos calculados el {fmtFechaHora(generadoEn)}</p>}
+        </div>
       </header>
 
       <main id="contenido" className="contenido">

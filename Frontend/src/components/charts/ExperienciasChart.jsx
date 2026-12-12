@@ -10,7 +10,7 @@ import { axisProps, CHART_HEIGHT, gridProps, legendProps, tooltipProps } from '.
  * Barras horizontales apiladas: experiencias formativas por categoría, validadas y pendientes, de mayor a menor
  * (GET /trayectoria/experiencias). Reemplaza al radar, que con pocas categorías ocupadas era difícil de leer.
  */
-export default function ExperienciasChart({ filtros }) {
+export default function ExperienciasChart({ filtros, ancha = false }) {
   const query = useApi('trayectoria/experiencias', filtros)
   const filas = [...(query.data ?? [])].sort(
     (a, b) => b.validadas + b.pendientes - (a.validadas + a.pendientes) || a.categoria.localeCompare(b.categoria, 'es'),
@@ -22,6 +22,7 @@ export default function ExperienciasChart({ filtros }) {
       titulo="Experiencias formativas"
       pregunta="¿En qué espacios más allá del aula participan los estudiantes: investigación, vinculación, eventos, deporte y cultura?"
       nota="Cuenta las experiencias validadas por Coordinación y las pendientes de validar; las rechazadas no se incluyen."
+      className={ancha ? 'tarjeta--ancha' : ''}
       query={query}
       isEmpty={(data) => data.length === 0 || data.every((fila) => fila.validadas + fila.pendientes === 0)}
       tabla={

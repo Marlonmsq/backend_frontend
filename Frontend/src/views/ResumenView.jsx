@@ -8,7 +8,7 @@ export default function ResumenView({ filtros }) {
     <div className="rejilla">
       <EstadoChart filtros={filtros} />
       <CohorteChart filtros={filtros} />
-      <ExperienciasChart filtros={filtros} />
+      <ExperienciasChart filtros={filtros} ancha />
     </div>
   )
 }

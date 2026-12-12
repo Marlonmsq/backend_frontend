@@ -7,8 +7,8 @@ export default function RendimientoView({ filtros }) {
   return (
     <div className="rejilla">
       <DistribucionPapaChart filtros={filtros} />
-      <RendimientoChart filtros={filtros} />
       <SaberProChart filtros={filtros} />
+      <RendimientoChart filtros={filtros} />
     </div>
   )
 }

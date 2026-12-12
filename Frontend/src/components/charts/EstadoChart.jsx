@@ -1,16 +1,15 @@
-import { Pie, PieChart, ResponsiveContainer, Sector, Tooltip } from 'recharts'
 import { useApi } from '../../hooks/useApi'
 import { ESTADO_COLORS } from '../../colors'
 import { fmtEntero, fmtPorcentaje } from '../../format'
 import ChartCard from '../ChartCard'
 import DataTable from '../DataTable'
-import { CHART_HEIGHT, tooltipProps } from './common'
+import Donut from './Donut'
 
 /** Gráfico de dona: composición de la población por estado (GET /estudiantes/por-estado). */
 export default function EstadoChart({ filtros }) {
   // El filtro de estado no aplica: con él la dona tendría una sola porción.
   const query = useApi('estudiantes/por-estado', { cohorte: filtros.cohorte })
-  const conDatos = (query.data ?? []).filter((fila) => fila.cantidad > 0)
+  const filas = (query.data ?? []).map((fila) => ({ ...fila, clave: fila.estado }))
 
   return (
     <ChartCard
@@ -32,33 +31,7 @@ export default function EstadoChart({ filtros }) {
         />
       }
     >
-      <ResponsiveContainer width="100%" height={CHART_HEIGHT}>
-        <PieChart>
-          <Pie
-            data={conDatos}
-            dataKey="cantidad"
-            nameKey="etiqueta"
-            innerRadius="55%"
-            outerRadius="85%"
-            paddingAngle={1}
-            stroke="#FFFFFF"
-            isAnimationActive={false}
-            shape={(props) => <Sector {...props} fill={ESTADO_COLORS[props.payload.estado]} />}
-          />
-          <Tooltip
-            {...tooltipProps}
-            formatter={(valor, nombre, item) => [`${fmtEntero(valor)} (${fmtPorcentaje(item.payload.porcentaje)})`, nombre]}
-          />
-        </PieChart>
-      </ResponsiveContainer>
-      <ul className="leyenda" aria-label="Leyenda">
-        {conDatos.map((fila) => (
-          <li key={fila.estado}>
-            <span className="leyenda__muestra" style={{ background: ESTADO_COLORS[fila.estado] }} aria-hidden="true" />
-            {fila.etiqueta}: <strong>{fmtEntero(fila.cantidad)}</strong> ({fmtPorcentaje(fila.porcentaje)})
-          </li>
-        ))}
-      </ul>
+      <Donut filas={filas} colores={ESTADO_COLORS} etiquetaTotal="estudiantes" />
     </ChartCard>
   )
 }

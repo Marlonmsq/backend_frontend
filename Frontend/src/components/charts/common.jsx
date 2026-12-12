@@ -9,9 +9,15 @@ export const axisProps = {
 
 export const gridProps = { stroke: COLORS.linea, strokeDasharray: '3 3', vertical: false }
 
+// El tooltip conserva el orden de las series (Recharts lo ordena por nombre) y escribe en tinta, no en el color de la serie.
 export const tooltipProps = {
-  contentStyle: { borderRadius: 8, borderColor: COLORS.linea, color: COLORS.tinta, fontSize: 13 },
-  labelStyle: { color: COLORS.tinta, fontWeight: 600 },
+  contentStyle: {
+    borderRadius: 8, borderColor: COLORS.linea, color: COLORS.tinta, fontSize: 13,
+    boxShadow: '0 4px 12px rgba(16, 26, 51, 0.12)',
+  },
+  labelStyle: { color: COLORS.tinta, fontWeight: 600, marginBottom: 4 },
+  itemStyle: { color: COLORS.tinta, padding: '1px 0' },
+  itemSorter: () => 0,
   cursor: { fill: 'rgba(36, 86, 214, 0.08)' },
 }
 
