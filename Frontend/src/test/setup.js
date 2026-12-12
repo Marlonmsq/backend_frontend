@@ -20,3 +20,22 @@ export function mockFetch(respuestas) {
     return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
   })
 }
+
+/** Respuestas de ejemplo con la forma real de cada endpoint, para pruebas que montan el dashboard completo. */
+export const RESPUESTAS = {
+  filtros: { cohortes: ['2024-1'], estados: [{ valor: 'activo', etiqueta: 'Activo' }], periodos: [] },
+  resumen: {
+    total_estudiantes: 20, en_riesgo: { cantidad: 2, porcentaje: 10 }, papa_promedio: 3.6,
+    papa_bajo_umbral: { umbral: 3, cantidad: 1, porcentaje: 5 }, avance_promedio: 45, alertas_abiertas: 3,
+    con_experiencias_validadas: { cantidad: 4, porcentaje: 20 }, trabajos_grado_en_curso: 2, practicas_activas: 3,
+  },
+}
+
+/** fetch simulado que responde RESPUESTAS[ruta] (sin query string) o, si no está, una lista vacía. */
+export function mockApi(extra = {}) {
+  const respuestas = { ...RESPUESTAS, ...extra }
+  return mockFetch((ruta) => {
+    const clave = ruta.split('?')[0]
+    return [200, { data: clave in respuestas ? respuestas[clave] : [], meta: { suprimido: false } }]
+  })
+}
