@@ -18,3 +18,37 @@ export const ESTADO_COLORS = {
   intercambio: COLORS.hilo,
   egresado: COLORS.brote,
 }
+
+// Estados de una práctica respecto a hoy.
+export const PRACTICA_COLORS = {
+  en_curso: COLORS.hilo,
+  por_iniciar: COLORS.hitoTexto,
+  finalizada: COLORS.logro,
+}
+
+// Estados de un trabajo de grado: lo cancelado se atenúa en gris.
+export const ESTADO_GRADO_COLORS = {
+  en_desarrollo: COLORS.hilo,
+  en_evaluacion: COLORS.hitoTexto,
+  finalizado: COLORS.logro,
+  cancelado: COLORS.neutro,
+}
+
+// Solicitudes al comité: en trámite (gris, azul) y decisión tomada (verde, rojo, café, violeta).
+export const SOLICITUD_COLORS = {
+  radicada: COLORS.neutro,
+  en_revision: COLORS.hilo,
+  aprobada: COLORS.logro,
+  rechazada: COLORS.alerta,
+  aplazada: COLORS.hitoTexto,
+  con_decision: COLORS.brote,
+}
+
+// Solicitudes de tutor.
+export const SOLICITUD_TUTOR_COLORS = {
+  pendiente: COLORS.hitoTexto,
+  aceptada: COLORS.logro,
+  rechazada: COLORS.alerta,
+  cancelada: COLORS.neutro,
+  revocada: COLORS.brote,
+}
