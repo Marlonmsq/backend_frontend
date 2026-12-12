@@ -52,4 +52,11 @@ return [
         'cancelado' => 'Cancelado',
     ],
 
+    // Estado de una práctica respecto a la fecha de hoy (no es una columna: se deduce de fecha_inicio y fecha_fin).
+    'estados_practica' => [
+        'en_curso' => 'En curso',
+        'por_iniciar' => 'Por iniciar',
+        'finalizada' => 'Finalizada',
+    ],
+
 ];

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\AlertasController;
 use App\Http\Controllers\Api\V1\EstudiantesController;
 use App\Http\Controllers\Api\V1\FiltrosController;
+use App\Http\Controllers\Api\V1\PracticasController;
 use App\Http\Controllers\Api\V1\RendimientoController;
 use App\Http\Controllers\Api\V1\ResumenController;
 use App\Http\Controllers\Api\V1\TrayectoriaController;
@@ -26,4 +27,8 @@ Route::prefix('v1')->middleware('throttle:120,1')->name('api.v1.')->group(functi
 
     Route::get('trayectoria/experiencias', [TrayectoriaController::class, 'experiencias'])->name('trayectoria.experiencias');
     Route::get('trayectoria/grado-y-practicas', [TrayectoriaController::class, 'gradoYPracticas'])->name('trayectoria.grado-y-practicas');
+
+    Route::get('practicas/resumen', [PracticasController::class, 'resumen'])->name('practicas.resumen');
+    Route::get('practicas/por-categoria', [PracticasController::class, 'porCategoria'])->name('practicas.por-categoria');
+    Route::get('practicas/por-periodo', [PracticasController::class, 'porPeriodo'])->name('practicas.por-periodo');
 });
