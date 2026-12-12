@@ -26,6 +26,7 @@ class PrivacidadTest extends TestCase
             $this->tutorship($id, $tutor, '2025-09-01');
             $this->tutorRequest($id, $tutor, 'aceptada');
             $this->committeeRequest($id, $tipoSolicitud, $term, 'radicada');
+            $this->saberPro($id, '2025-11-01', 180);
         }
 
         $endpoints = [
@@ -33,6 +34,7 @@ class PrivacidadTest extends TestCase
             'rendimiento/distribucion-papa', 'alertas/por-tipo', 'trayectoria/experiencias', 'trayectoria/grado-y-practicas',
             'practicas/resumen', 'practicas/por-categoria', 'practicas/por-periodo',
             'acompanamiento/resumen', 'acompanamiento/tutorias-por-periodo', 'acompanamiento/solicitudes',
+            'rendimiento/saber-pro',
         ];
 
         foreach ($endpoints as $endpoint) {
