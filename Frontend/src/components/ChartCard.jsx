@@ -3,10 +3,13 @@ import { Empty, ErrorMessage, Loading, Suppressed } from './StatusMessage'
 /**
  * Tarjeta de un gráfico. Muestra la pregunta que responde, resuelve los estados de carga/error/vacío/protegido y
  * ofrece los mismos datos en una tabla (para lectores de pantalla y para quien prefiera leer cifras exactas).
+ *
+ * `isProtected(data)` marca como protegidos los datos que la API entrega fila por fila con `suprimido: true` (por
+ * ejemplo, promedios por cohorte): si todas las filas están protegidas no hay nada que dibujar y se explica por qué.
  */
-export default function ChartCard({ id, titulo, pregunta, nota, query, isEmpty, tabla, children, className = '' }) {
+export default function ChartCard({ id, titulo, pregunta, nota, query, isEmpty, isProtected, tabla, children, className = '' }) {
   const { loading, error, data, meta, reload } = query
-  const suprimido = meta?.suprimido === true
+  const suprimido = meta?.suprimido === true || Boolean(data && isProtected?.(data))
 
   let contenido
   if (loading && !data) contenido = <Loading />

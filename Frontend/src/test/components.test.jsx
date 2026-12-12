@@ -33,6 +33,26 @@ describe('ChartCard', () => {
     expect(screen.queryByText('gráfico')).not.toBeInTheDocument()
   })
 
+  it('protege los datos cuando todas las filas vienen suprimidas', () => {
+    const filas = [{ cohorte: '2024-1', suprimido: true }, { cohorte: '2024-2', suprimido: true }]
+    render(
+      <ChartCard
+        id="x"
+        titulo="Rendimiento"
+        query={query({ data: filas })}
+        isEmpty={(d) => d.length === 0}
+        isProtected={(d) => d.every((fila) => fila.suprimido)}
+        tabla={<p>tabla</p>}
+      >
+        <p>gráfico</p>
+      </ChartCard>,
+    )
+
+    expect(screen.getByText(/Información protegida/)).toBeInTheDocument()
+    expect(screen.queryByText('gráfico')).not.toBeInTheDocument()
+    expect(screen.queryByText('Ver datos en tabla')).not.toBeInTheDocument()
+  })
+
   it('informa el error y permite reintentar', async () => {
     const reload = vi.fn()
     render(

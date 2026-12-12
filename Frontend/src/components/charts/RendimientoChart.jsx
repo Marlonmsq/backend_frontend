@@ -27,6 +27,7 @@ export default function RendimientoChart({ filtros }) {
       }
       query={query}
       isEmpty={(data) => data.length === 0}
+      isProtected={(data) => data.length > 0 && data.every((fila) => fila.suprimido)}
       tabla={
         <DataTable
           caption="Avance y PAPA promedio por cohorte"
