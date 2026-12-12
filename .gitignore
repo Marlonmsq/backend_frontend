@@ -1,0 +1,12 @@
+# Cada subproyecto (API/ y Frontend/) tiene su propio .gitignore.
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+/.idea
+/.vscode
+
+# Herramientas de desarrollo asistido (capturas y estado local, no son código fuente)
+/.playwright-mcp
+/.superpowers
