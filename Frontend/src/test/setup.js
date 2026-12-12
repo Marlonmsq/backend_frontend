@@ -50,6 +50,14 @@ export const RESPUESTAS = {
     ],
     practicas: [],
   },
+  'acompanamiento/resumen': {
+    estudiantes_con_tutor: { cantidad: 8, porcentaje: 40 }, estudiantes_con_tutoria: { cantidad: 5, porcentaje: 25 },
+    tutorias_total: 12,
+    solicitudes_tutor: [
+      { estado: 'pendiente', etiqueta: 'Pendiente', cantidad: 2 },
+      { estado: 'aceptada', etiqueta: 'Aceptada', cantidad: 8 },
+    ],
+  },
   'practicas/por-periodo': [
     { periodo: '2026-1', iniciadas: 3, en_curso: 3 },
     { periodo: '2026-2', iniciadas: 3, en_curso: 4 },

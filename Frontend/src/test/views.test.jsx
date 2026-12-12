@@ -4,9 +4,10 @@ import { useState } from 'react'
 import { describe, expect, it } from 'vitest'
 import Tabs from '../components/Tabs'
 import App from '../App'
+import AcompanamientoView from '../views/AcompanamientoView'
 import GradoView from '../views/GradoView'
 import PracticasView from '../views/PracticasView'
-import { mockApi } from './setup'
+import { mockApi, mockFetch, RESPUESTAS } from './setup'
 
 const PESTANAS = [{ id: 'a', etiqueta: 'Uno' }, { id: 'b', etiqueta: 'Dos' }, { id: 'c', etiqueta: 'Tres' }]
 
@@ -84,5 +85,18 @@ describe('Vistas por categoría', () => {
     expect(leyenda).toHaveTextContent('En desarrollo: 3 (37,5 %)')
     expect(leyenda).toHaveTextContent('Finalizado: 3 (37,5 %)')
     expect(leyenda).toHaveTextContent('Cancelado: 1 (12,5 %)')
+  })
+
+  it('pestaña de acompañamiento: cobertura y protección de grupos pequeños', async () => {
+    mockFetch((ruta) => {
+      if (ruta.startsWith('acompanamiento/resumen')) return [200, { data: RESPUESTAS['acompanamiento/resumen'], meta: { suprimido: false } }]
+      return [200, { data: [], meta: { suprimido: true, motivo: 'Grupo pequeño.' } }]
+    })
+    render(<AcompanamientoView filtros={{ cohorte: '', estado: '' }} />)
+
+    expect(await screen.findByText('2,4 por estudiante atendido')).toBeInTheDocument()
+    expect(screen.getByText('8 estudiantes')).toBeInTheDocument()
+    // Tutorías, alertas y solicitudes al comité vienen suprimidas por la API.
+    expect(await screen.findAllByText(/Información protegida/)).toHaveLength(3)
   })
 })
