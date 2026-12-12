@@ -59,4 +59,23 @@ return [
         'finalizada' => 'Finalizada',
     ],
 
+    // Solicitudes de tutor (App\Models\TutorRequest y Labels::tutorRequestStatus del monolito).
+    'estados_solicitud_tutor' => [
+        'pendiente' => 'Pendiente',
+        'aceptada' => 'Aceptada',
+        'rechazada' => 'Rechazada',
+        'cancelada' => 'Retirada',
+        'revocada' => 'Revocada',
+    ],
+
+    // Solicitudes al comité (Labels::requestStatus): estado mientras se tramita y, después, la decisión tomada.
+    'estados_solicitud' => [
+        'radicada' => 'Radicada',
+        'en_revision' => 'En revisión',
+        'aprobada' => 'Aprobada',
+        'rechazada' => 'Rechazada',
+        'aplazada' => 'Aplazada',
+        'con_decision' => 'Con decisión',
+    ],
+
 ];

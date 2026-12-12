@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\AcompanamientoController;
 use App\Http\Controllers\Api\V1\AlertasController;
 use App\Http\Controllers\Api\V1\EstudiantesController;
 use App\Http\Controllers\Api\V1\FiltrosController;
@@ -31,4 +32,8 @@ Route::prefix('v1')->middleware('throttle:120,1')->name('api.v1.')->group(functi
     Route::get('practicas/resumen', [PracticasController::class, 'resumen'])->name('practicas.resumen');
     Route::get('practicas/por-categoria', [PracticasController::class, 'porCategoria'])->name('practicas.por-categoria');
     Route::get('practicas/por-periodo', [PracticasController::class, 'porPeriodo'])->name('practicas.por-periodo');
+
+    Route::get('acompanamiento/resumen', [AcompanamientoController::class, 'resumen'])->name('acompanamiento.resumen');
+    Route::get('acompanamiento/tutorias-por-periodo', [AcompanamientoController::class, 'tutoriasPorPeriodo'])->name('acompanamiento.tutorias-por-periodo');
+    Route::get('acompanamiento/solicitudes', [AcompanamientoController::class, 'solicitudes'])->name('acompanamiento.solicitudes');
 });
