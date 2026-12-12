@@ -175,7 +175,7 @@ h1, h2, h3, p { margin: 0; }
 
 /* ---------- Pestañas por categoría ---------- */
 .pestanas {
-  display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: thin;
+  display: flex; gap: .25rem; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin;
   border-bottom: 1px solid var(--trz-linea);
 }
 .pestana {

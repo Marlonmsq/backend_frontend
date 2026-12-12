@@ -15,6 +15,12 @@ export const tooltipProps = {
   cursor: { fill: 'rgba(36, 86, 214, 0.08)' },
 }
 
-export const legendProps = { wrapperStyle: { fontSize: 13, color: COLORS.tinta } }
+// La leyenda conserva el orden de las series (Recharts la ordena alfabéticamente por defecto) y su texto va en tinta:
+// la muestra de color identifica la serie; el texto con el color de la serie se lee peor.
+export const legendProps = {
+  wrapperStyle: { fontSize: 13, color: COLORS.tinta },
+  itemSorter: null,
+  formatter: (valor) => <span style={{ color: COLORS.tinta }}>{valor}</span>,
+}
 
 export const CHART_HEIGHT = 300
