@@ -1,14 +1,20 @@
-import { Legend, PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ResponsiveContainer, Tooltip } from 'recharts'
+import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useApi } from '../../hooks/useApi'
 import { COLORS } from '../../colors'
 import { fmtEntero } from '../../format'
 import ChartCard from '../ChartCard'
 import DataTable from '../DataTable'
-import { CHART_HEIGHT, legendProps, tooltipProps } from './common'
+import { axisProps, CHART_HEIGHT, gridProps, legendProps, tooltipProps } from './common'
 
-/** Radar: experiencias formativas por categoría (GET /trayectoria/experiencias). */
+/**
+ * Barras horizontales apiladas: experiencias formativas por categoría, validadas y pendientes, de mayor a menor
+ * (GET /trayectoria/experiencias). Reemplaza al radar, que con pocas categorías ocupadas era difícil de leer.
+ */
 export default function ExperienciasChart({ filtros }) {
   const query = useApi('trayectoria/experiencias', filtros)
+  const filas = [...(query.data ?? [])].sort(
+    (a, b) => b.validadas + b.pendientes - (a.validadas + a.pendientes) || a.categoria.localeCompare(b.categoria, 'es'),
+  )
 
   return (
     <ChartCard
@@ -27,20 +33,20 @@ export default function ExperienciasChart({ filtros }) {
             { clave: 'pendientes', titulo: 'Pendientes', numerica: true, formato: fmtEntero },
             { clave: 'estudiantes', titulo: 'Estudiantes', numerica: true, formato: fmtEntero },
           ]}
-          filas={query.data ?? []}
+          filas={filas}
         />
       }
     >
       <ResponsiveContainer width="100%" height={CHART_HEIGHT}>
-        <RadarChart data={query.data ?? []} outerRadius="70%">
-          <PolarGrid stroke={COLORS.linea} />
-          <PolarAngleAxis dataKey="categoria" tick={{ fill: COLORS.texto2, fontSize: 12 }} />
-          <PolarRadiusAxis angle={90} allowDecimals={false} tick={{ fill: COLORS.texto2, fontSize: 11 }} />
+        <BarChart data={filas} layout="vertical" margin={{ top: 8, right: 16, left: 8, bottom: 0 }} barCategoryGap="24%">
+          <CartesianGrid {...gridProps} horizontal={false} vertical />
+          <XAxis type="number" {...axisProps} allowDecimals={false} />
+          <YAxis type="category" dataKey="categoria" {...axisProps} width={160} />
           <Tooltip {...tooltipProps} formatter={(valor, nombre) => [fmtEntero(valor), nombre]} />
           <Legend {...legendProps} />
-          <Radar dataKey="validadas" name="Validadas" stroke={COLORS.brote} fill={COLORS.brote} fillOpacity={0.35} isAnimationActive={false} />
-          <Radar dataKey="pendientes" name="Pendientes" stroke={COLORS.hitoTexto} fill={COLORS.hitoTexto} fillOpacity={0.15} isAnimationActive={false} />
-        </RadarChart>
+          <Bar dataKey="validadas" name="Validadas" stackId="e" fill={COLORS.brote} stroke="#FFFFFF" strokeWidth={2} isAnimationActive={false} />
+          <Bar dataKey="pendientes" name="Pendientes de validar" stackId="e" fill={COLORS.hitoTexto} stroke="#FFFFFF" strokeWidth={2} radius={[0, 4, 4, 0]} isAnimationActive={false} />
+        </BarChart>
       </ResponsiveContainer>
     </ChartCard>
   )
