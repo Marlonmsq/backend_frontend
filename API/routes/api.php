@@ -1,0 +1,29 @@
+<?php
+
+use App\Http\Controllers\Api\V1\AlertasController;
+use App\Http\Controllers\Api\V1\EstudiantesController;
+use App\Http\Controllers\Api\V1\FiltrosController;
+use App\Http\Controllers\Api\V1\RendimientoController;
+use App\Http\Controllers\Api\V1\ResumenController;
+use App\Http\Controllers\Api\V1\TrayectoriaController;
+use Illuminate\Support\Facades\Route;
+
+/*
+ * API pública y de solo lectura del dashboard de Coordinación. Todos los endpoints aceptan los filtros opcionales
+ * cohorte y estado (ver App\Http\Requests\DashboardFilterRequest) y responden {"data": ..., "meta": ...}.
+ */
+Route::prefix('v1')->middleware('throttle:120,1')->name('api.v1.')->group(function () {
+    Route::get('filtros', FiltrosController::class)->name('filtros');
+    Route::get('resumen', ResumenController::class)->name('resumen');
+
+    Route::get('estudiantes/por-estado', [EstudiantesController::class, 'porEstado'])->name('estudiantes.por-estado');
+    Route::get('estudiantes/por-cohorte', [EstudiantesController::class, 'porCohorte'])->name('estudiantes.por-cohorte');
+
+    Route::get('rendimiento/por-cohorte', [RendimientoController::class, 'porCohorte'])->name('rendimiento.por-cohorte');
+    Route::get('rendimiento/distribucion-papa', [RendimientoController::class, 'distribucionPapa'])->name('rendimiento.distribucion-papa');
+
+    Route::get('alertas/por-tipo', [AlertasController::class, 'porTipo'])->name('alertas.por-tipo');
+
+    Route::get('trayectoria/experiencias', [TrayectoriaController::class, 'experiencias'])->name('trayectoria.experiencias');
+    Route::get('trayectoria/grado-y-practicas', [TrayectoriaController::class, 'gradoYPracticas'])->name('trayectoria.grado-y-practicas');
+});
