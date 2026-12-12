@@ -96,14 +96,19 @@ abstract class TestCase extends BaseTestCase
         ]);
     }
 
-    protected function internship(int $studentId, ?string $sector, string $inicio, ?string $fin = null): void
-    {
+    protected function internship(
+        int $studentId, ?string $sector, string $inicio, ?string $fin = null, ?string $tamano = null,
+        ?string $apreciacionJefe = null, ?string $apreciacionAsesor = null,
+    ): void {
         $companyId = DB::table('companies')->insertGetId([
-            'nombre' => 'Empresa de prueba', 'sector' => $sector, 'created_at' => now(), 'updated_at' => now(),
+            'nombre' => 'Empresa confidencial', 'nit' => '900000000-'.(++$this->secuencia), 'sector' => $sector, 'tamano' => $tamano,
+            'ciudad' => 'Ciudad confidencial', 'created_at' => now(), 'updated_at' => now(),
         ]);
 
         DB::table('internships')->insert([
             'student_id' => $studentId, 'company_id' => $companyId, 'jefe_nombre' => 'Jefe confidencial',
+            'actividades' => 'Actividades confidenciales', 'apreciacion_jefe' => $apreciacionJefe,
+            'apreciacion_asesor' => $apreciacionAsesor,
             'fecha_inicio' => $inicio, 'fecha_fin' => $fin, 'created_at' => now(), 'updated_at' => now(),
         ]);
     }
