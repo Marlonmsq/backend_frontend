@@ -1,22 +1,22 @@
 import { useEffect, useState } from 'react'
 import FiltersBar from './components/FiltersBar'
 import KpiGrid from './components/KpiGrid'
-import GradoPracticasTable from './components/GradoPracticasTable'
-import AlertasChart from './components/charts/AlertasChart'
-import CohorteChart from './components/charts/CohorteChart'
-import DistribucionPapaChart from './components/charts/DistribucionPapaChart'
-import EstadoChart from './components/charts/EstadoChart'
-import ExperienciasChart from './components/charts/ExperienciasChart'
-import RendimientoChart from './components/charts/RendimientoChart'
+import Tabs from './components/Tabs'
+import { esVista, VISTA_INICIAL, VISTAS } from './views'
 
-// Los filtros viven en la URL (?cohorte=2024-1&estado=en_riesgo) para poder compartir o recargar una vista.
-function leerFiltros() {
+// Filtros y pestaña viven en la URL (?vista=practicas&cohorte=2024-1&estado=en_riesgo) para compartir o recargar una vista.
+function leerEstado() {
   const params = new URLSearchParams(window.location.search)
-  return { cohorte: params.get('cohorte') ?? '', estado: params.get('estado') ?? '' }
+  const vista = params.get('vista')
+  return {
+    vista: esVista(vista) ? vista : VISTA_INICIAL,
+    filtros: { cohorte: params.get('cohorte') ?? '', estado: params.get('estado') ?? '' },
+  }
 }
 
-function escribirFiltros(filtros) {
+function escribirEstado(vista, filtros) {
   const params = new URLSearchParams()
+  if (vista !== VISTA_INICIAL) params.set('vista', vista)
   if (filtros.cohorte) params.set('cohorte', filtros.cohorte)
   if (filtros.estado) params.set('estado', filtros.estado)
   const qs = params.toString()
@@ -24,9 +24,13 @@ function escribirFiltros(filtros) {
 }
 
 export default function App() {
-  const [filtros, setFiltros] = useState(leerFiltros)
+  const [inicial] = useState(leerEstado)
+  const [filtros, setFiltros] = useState(inicial.filtros)
+  const [vista, setVista] = useState(inicial.vista)
 
-  useEffect(() => escribirFiltros(filtros), [filtros])
+  useEffect(() => escribirEstado(vista, filtros), [vista, filtros])
+
+  const { Componente, etiqueta } = VISTAS.find((v) => v.id === vista)
 
   return (
     <>
@@ -47,20 +51,12 @@ export default function App() {
 
         <KpiGrid filtros={filtros} />
 
-        <h2 className="seccion">Población y rendimiento académico</h2>
-        <div className="rejilla">
-          <EstadoChart filtros={filtros} />
-          <DistribucionPapaChart filtros={filtros} />
-          <CohorteChart filtros={filtros} />
-          <RendimientoChart filtros={filtros} />
-        </div>
+        <Tabs pestanas={VISTAS} activa={vista} onChange={setVista} etiqueta="Categorías del dashboard" />
 
-        <h2 className="seccion">Más allá del historial académico</h2>
-        <div className="rejilla">
-          <AlertasChart filtros={filtros} />
-          <ExperienciasChart filtros={filtros} />
-          <GradoPracticasTable filtros={filtros} />
-        </div>
+        <section id={`panel-${vista}`} role="tabpanel" aria-labelledby={`tab-${vista}`} className="panel" tabIndex={0}>
+          <h2 className="sr-only">{etiqueta}</h2>
+          <Componente filtros={filtros} />
+        </section>
       </main>
 
       <footer className="pie">

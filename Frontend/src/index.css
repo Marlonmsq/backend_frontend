@@ -172,3 +172,17 @@ h1, h2, h3, p { margin: 0; }
 }
 .leyenda li { display: flex; align-items: center; gap: .375rem; }
 .leyenda__muestra { width: .875rem; height: .875rem; border-radius: 50%; flex: none; }
+
+/* ---------- Pestañas por categoría ---------- */
+.pestanas {
+  display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: thin;
+  border-bottom: 1px solid var(--trz-linea);
+}
+.pestana {
+  flex: none; min-height: var(--control-height); padding: 0 1rem; margin-bottom: -1px;
+  font: inherit; font-weight: 600; color: var(--trz-texto-2); cursor: pointer;
+  background: none; border: 0; border-bottom: 3px solid transparent; border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+.pestana:hover { color: var(--trz-tinta); background: var(--trz-hilo-fondo); }
+.pestana[aria-selected='true'] { color: var(--trz-hilo); border-bottom-color: var(--trz-hilo); }
+.panel:focus-visible { outline-offset: 6px; }
