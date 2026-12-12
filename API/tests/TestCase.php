@@ -112,4 +112,62 @@ abstract class TestCase extends BaseTestCase
             'fecha_inicio' => $inicio, 'fecha_fin' => $fin, 'created_at' => now(), 'updated_at' => now(),
         ]);
     }
+
+    protected function user(string $role = 'docente'): int
+    {
+        $n = ++$this->secuencia;
+
+        return DB::table('users')->insertGetId([
+            'name' => "Tutor confidencial {$n}", 'email' => "tutor{$n}@prueba.test", 'password' => 'x', 'role' => $role,
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
+    }
+
+    protected function tutorAssignment(int $studentId, int $tutorId, int $termId): void
+    {
+        DB::table('tutor_assignments')->insert([
+            'student_id' => $studentId, 'tutor_id' => $tutorId, 'term_id' => $termId, 'created_at' => now(), 'updated_at' => now(),
+        ]);
+    }
+
+    protected function tutorship(int $studentId, int $tutorId, string $fecha, bool $borrada = false): void
+    {
+        DB::table('tutorships')->insert([
+            'student_id' => $studentId, 'tutor_id' => $tutorId, 'fecha' => $fecha, 'motivo' => 'Motivo confidencial',
+            'observaciones' => 'Observación confidencial', 'compromisos' => 'Compromiso confidencial',
+            'deleted_at' => $borrada ? now() : null, 'created_at' => now(), 'updated_at' => now(),
+        ]);
+    }
+
+    protected function tutorRequest(int $studentId, int $tutorId, string $estado): void
+    {
+        DB::table('tutor_requests')->insert([
+            'student_id' => $studentId, 'tutor_id' => $tutorId, 'estado' => $estado, 'mensaje' => 'Mensaje confidencial',
+            'created_at' => now(), 'updated_at' => now(),
+        ]);
+    }
+
+    protected function requestType(string $nombre): int
+    {
+        return DB::table('request_types')->insertGetId(['nombre' => $nombre, 'created_at' => now(), 'updated_at' => now()]);
+    }
+
+    protected function committeeRequest(
+        int $studentId, int $typeId, int $termId, string $estado, ?string $decision = null, bool $borrada = false,
+    ): void {
+        DB::table('requests')->insert([
+            'student_id' => $studentId, 'request_type_id' => $typeId, 'term_id' => $termId,
+            'descripcion' => 'Descripción confidencial', 'estado' => $estado, 'decision' => $decision,
+            'observaciones' => 'Observación confidencial', 'fecha_radicacion' => now(),
+            'deleted_at' => $borrada ? now() : null, 'created_at' => now(), 'updated_at' => now(),
+        ]);
+    }
+
+    protected function saberPro(int $studentId, string $fecha, float $puntaje): void
+    {
+        DB::table('saber_pro_results')->insert([
+            'student_id' => $studentId, 'fecha_presentacion' => $fecha, 'puntaje_global' => $puntaje,
+            'resultados_json' => json_encode(['lectura_critica' => 'confidencial']), 'created_at' => now(), 'updated_at' => now(),
+        ]);
+    }
 }
