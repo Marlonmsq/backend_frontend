@@ -23,6 +23,15 @@ return [
         [4.5, 5.01, '4,5 a 5,0'],
     ],
 
+    // Rangos del histograma del puntaje global de Saber Pro (escala 0 a 300): [desde (incluido), hasta (excluido), etiqueta].
+    'rangos_saber_pro' => [
+        [0, 150, 'Menos de 150'],
+        [150, 170, '150 a 169'],
+        [170, 190, '170 a 189'],
+        [190, 210, '190 a 209'],
+        [210, 301, '210 o más'],
+    ],
+
     'estados_estudiante' => [
         'activo' => 'Activo',
         'en_riesgo' => 'En riesgo',

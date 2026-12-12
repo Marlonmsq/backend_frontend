@@ -23,6 +23,7 @@ Route::prefix('v1')->middleware('throttle:120,1')->name('api.v1.')->group(functi
 
     Route::get('rendimiento/por-cohorte', [RendimientoController::class, 'porCohorte'])->name('rendimiento.por-cohorte');
     Route::get('rendimiento/distribucion-papa', [RendimientoController::class, 'distribucionPapa'])->name('rendimiento.distribucion-papa');
+    Route::get('rendimiento/saber-pro', [RendimientoController::class, 'saberPro'])->name('rendimiento.saber-pro');
 
     Route::get('alertas/por-tipo', [AlertasController::class, 'porTipo'])->name('alertas.por-tipo');
 
