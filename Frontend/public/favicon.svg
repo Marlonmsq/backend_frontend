@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Trayectoria Estudiantil">
+  <rect width="64" height="64" rx="14" fill="#101A33"/>
+  <rect x="10" y="17" width="28" height="6" rx="3" fill="#7FA0F5"/>
+  <rect x="10" y="29" width="34" height="6" rx="3" fill="#F2A81D"/>
+  <rect x="10" y="41" width="28" height="6" rx="3" fill="#A78BFA"/>
+  <circle cx="47" cy="32" r="9" fill="#FFFFFF"/>
+  <circle cx="47" cy="32" r="5" fill="#F2A81D"/>
+</svg>
