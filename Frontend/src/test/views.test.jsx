@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { describe, expect, it } from 'vitest'
 import Tabs from '../components/Tabs'
 import App from '../App'
+import SaberProChart from '../components/charts/SaberProChart'
 import AcompanamientoView from '../views/AcompanamientoView'
 import GradoView from '../views/GradoView'
 import PracticasView from '../views/PracticasView'
@@ -98,5 +99,13 @@ describe('Vistas por categoría', () => {
     expect(screen.getByText('8 estudiantes')).toBeInTheDocument()
     // Tutorías, alertas y solicitudes al comité vienen suprimidas por la API.
     expect(await screen.findAllByText(/Información protegida/)).toHaveLength(3)
+  })
+
+  it('Saber Pro: promedio y cobertura en la nota, rangos en la tabla', async () => {
+    mockApi()
+    render(<SaberProChart filtros={{ cohorte: '', estado: '' }} />)
+
+    expect(await screen.findByText(/Promedio global: 178,4 puntos/)).toHaveTextContent('el 60,0 % del grupo')
+    expect(screen.getByRole('rowheader', { name: '170 a 189' })).toBeInTheDocument()
   })
 })

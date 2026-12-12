@@ -58,6 +58,16 @@ export const RESPUESTAS = {
       { estado: 'aceptada', etiqueta: 'Aceptada', cantidad: 8 },
     ],
   },
+  'rendimiento/saber-pro': {
+    estudiantes_con_resultado: { cantidad: 12, porcentaje: 60 }, promedio: 178.4,
+    rangos: [
+      { rango: 'Menos de 150', desde: 0, hasta: 150, cantidad: 2 },
+      { rango: '150 a 169', desde: 150, hasta: 170, cantidad: 3 },
+      { rango: '170 a 189', desde: 170, hasta: 190, cantidad: 4 },
+      { rango: '190 a 209', desde: 190, hasta: 210, cantidad: 2 },
+      { rango: '210 o más', desde: 210, hasta: 300, cantidad: 1 },
+    ],
+  },
   'practicas/por-periodo': [
     { periodo: '2026-1', iniciadas: 3, en_curso: 3 },
     { periodo: '2026-2', iniciadas: 3, en_curso: 4 },
