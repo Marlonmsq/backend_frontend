@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { describe, expect, it } from 'vitest'
 import Tabs from '../components/Tabs'
 import App from '../App'
+import PracticasView from '../views/PracticasView'
 import { mockApi } from './setup'
 
 const PESTANAS = [{ id: 'a', etiqueta: 'Uno' }, { id: 'b', etiqueta: 'Dos' }, { id: 'c', etiqueta: 'Tres' }]
@@ -54,5 +55,22 @@ describe('App', () => {
     render(<App />)
 
     expect(screen.getByRole('tab', { name: 'Resumen' })).toHaveAttribute('aria-selected', 'true')
+  })
+})
+
+describe('Vistas por categoría', () => {
+  it('pestaña de prácticas: estados, cobertura y agrupación por sector o tamaño', async () => {
+    mockApi()
+    render(<PracticasView filtros={{ cohorte: '', estado: '' }} />)
+
+    expect(await screen.findByText('6 del grupo seleccionado')).toBeInTheDocument()
+    expect(screen.getByText('5,5 meses')).toBeInTheDocument()
+    expect(screen.getByText('En curso:', { exact: false })).toBeInTheDocument()
+
+    const tamano = screen.getByRole('button', { name: 'Tamaño' })
+    expect(tamano).toHaveAttribute('aria-pressed', 'false')
+    await userEvent.click(tamano)
+    expect(tamano).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('columnheader', { name: 'Tamaño de la empresa' })).toBeInTheDocument()
   })
 })

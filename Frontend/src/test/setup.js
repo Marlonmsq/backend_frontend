@@ -29,6 +29,24 @@ export const RESPUESTAS = {
     papa_bajo_umbral: { umbral: 3, cantidad: 1, porcentaje: 5 }, avance_promedio: 45, alertas_abiertas: 3,
     con_experiencias_validadas: { cantidad: 4, porcentaje: 20 }, trabajos_grado_en_curso: 2, practicas_activas: 3,
   },
+  'practicas/resumen': {
+    total: 6, estudiantes_con_practica: { cantidad: 6, porcentaje: 30 },
+    por_estado: [
+      { estado: 'en_curso', etiqueta: 'En curso', cantidad: 3 },
+      { estado: 'por_iniciar', etiqueta: 'Por iniciar', cantidad: 1 },
+      { estado: 'finalizada', etiqueta: 'Finalizada', cantidad: 2 },
+    ],
+    duracion_promedio_meses: 5.5, con_evaluacion_jefe: { cantidad: 2, porcentaje: 33.3 },
+    con_evaluacion_asesor: { cantidad: 1, porcentaje: 16.7 },
+  },
+  'practicas/por-categoria': {
+    sector: [{ categoria: 'Tecnología', cantidad: 4, en_curso: 2 }, { categoria: 'Salud', cantidad: 2, en_curso: 1 }],
+    tamano: [{ categoria: 'Grande', cantidad: 6, en_curso: 3 }],
+  },
+  'practicas/por-periodo': [
+    { periodo: '2026-1', iniciadas: 3, en_curso: 3 },
+    { periodo: '2026-2', iniciadas: 3, en_curso: 4 },
+  ],
 }
 
 /** fetch simulado que responde RESPUESTAS[ruta] (sin query string) o, si no está, una lista vacía. */
